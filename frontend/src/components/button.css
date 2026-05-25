@@ -1,0 +1,10 @@
+.button {
+  background-color: green;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  height: 30px;
+  width: 300px;
+}

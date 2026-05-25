@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PaymentMethod {
+  CASH
+  TRANSFER
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  login String @unique
+  password String
+  surname String
+  name String
+  lastname String
+  phone String
+  email String
+  role Role @default(USER)
+  applications Application[]
+  feedbacks Feedback[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Course {
+  id Int @id @default(autoincrement())
+  name String
+  applications Application[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Application {
+   id Int @id @default(autoincrement())
+   user User @relation(fields: [userId], references: [id])
+   userId Int
+   course Course @relation(fields: [courseId], references: [id])
+   courseId Int
+   start_date DateTime
+   payment_method PaymentMethod
+   status String
+   feedback String?
+}
+
+model Feedback {
+  id Int @id @default(autoincrement())
+  text String
+  createdAt DateTime @default(now())
+
+  userId Int
+  user User @relation(fields: [userId], references: [id])
+}

@@ -1,0 +1,32 @@
+.input {
+  border-color: gray;
+  background-color: white;
+  border-radius: 8px;
+  color: black;
+  font-weight: bold;
+  height: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hint {
+  color: red;
+  font-size: 12px;
+  text-align: left;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.valid {
+  color: green;
+}
+
+textarea.input {
+  width: 100%;
+  min-height: 100px;
+  resize: both;
+}
