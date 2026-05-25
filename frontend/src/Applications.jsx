@@ -63,7 +63,7 @@ function Applications() {
         <table className='table'>
           <thead>
             <tr>
-              <th>Наименование курса</th>
+              <th>Наименование комнаты</th>
               <th>Дата начала</th>
               <th>Способ оплаты</th>
               <th>Статус</th>
